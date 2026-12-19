@@ -1,0 +1,20 @@
+# Servicios para DESARROLLO local: PostgreSQL 16 (puerto 5433) y Redis 7 (puerto 6380).
+# Uso: docker compose -f docker-compose.dev.yml up -d
+# Crea los roles kuravet_owner (dueño) y kuravet_app (API, con RLS) y las bases kuravet y kuravet_test.
+# No usar en producción: las contraseñas son fijas y conocidas.
+name: petvida-dev
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_PASSWORD: postgres
+      TZ: America/La_Paz
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - db-dev:/var/lib/postgresql/data
+      - ./base-de-datos/desarrollo/crear-roles-y-bases.sql:/docker-entrypoint-initdb.d/10-petvida.sql:ro
+  redis:
+    image: redis:7-bookworm
+    ports: ["127.0.0.1:6380:6379"]
+volumes:
+  db-dev:

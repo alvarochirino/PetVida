@@ -1,0 +1,10 @@
+/* ---------- barra de demostración */
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-block: 7px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--demo-soft); color: var(--demo); font-size: 13px; border-bottom: 2px dashed color-mix(in srgb, var(--demo) 25%, transparent); }
+.demo-bar strong { font-weight: 800; } .demo-bar .sp { flex: 1 1 auto; }
+.demo-bar button { background: var(--panel); border: 2px solid currentColor; color: var(--demo); border-radius: 999px; padding: 2px 12px; cursor: pointer; font-size: 13px; font-weight: 800; }
+.demo-bar button:hover { background: var(--panel-2); }
+@media (max-width: 640px) { .demo-bar .modo { display: none; } }
+.punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
+

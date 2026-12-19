@@ -1,0 +1,14 @@
+/* ---------- gráficos */
+.grafico svg { width: 100%; height: auto; display: block; overflow: visible; }
+.grafico text { fill: var(--muted); font-size: 11px; font-family: var(--f); font-weight: 700; }
+.grafico .rejilla { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.grafico .barra { fill: #C7B2F5; } .grafico .barra.ultima { fill: #F27BA5; }
+.grafico text.valor { fill: var(--ink); font-weight: 800; }
+.leyenda { display: flex; flex-direction: column; gap: 6px; font-size: 13px; min-width: 0; }
+.leyenda .fila { display: flex; justify-content: space-between; gap: 12px; } .leyenda b { font-variant-numeric: tabular-nums; }
+.leyenda span.c { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; }
+.dona { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.dona svg { width: 140px; height: 140px; flex: none; }
+.dona text.total { fill: var(--ink); font-family: var(--f-display); font-weight: 600; font-size: 24px; }
+.dona text.lbl { fill: var(--muted); font-size: 11px; }
+

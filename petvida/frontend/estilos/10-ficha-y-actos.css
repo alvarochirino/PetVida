@@ -1,0 +1,21 @@
+/* ---------- ficha y actos */
+.ficha-cab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+@media (max-width: 700px) { .ficha-cab { grid-template-columns: auto minmax(0, 1fr); } .ficha-cab .acciones { grid-column: 1 / -1; } }
+.datos { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); } .datos b { color: var(--ink); font-weight: 800; }
+.acto { border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; background: var(--panel); }
+.acto.borrador { border-style: dashed; border-color: var(--warn); } .acto.ajeno { background: var(--panel-2); }
+.acto dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: 14px; }
+@media (max-width: 560px) { .acto dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .acto dd { margin-bottom: 6px; } }
+.acto dt { color: var(--muted); font-weight: 800; } .acto dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.adenda { border-left: 4px solid var(--info); padding: 4px 0 4px 12px; font-size: 14px; border-radius: 2px; }
+.indicacion { background: var(--green-soft); color: var(--ink); border-radius: 16px; padding: 10px 14px; font-size: 14px; }
+.servicio-ico { width: 38px; height: 38px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+.servicio-ico svg { width: 20px; height: 20px; }
+.si-tele { background: var(--s-tele-soft); color: var(--s-tele); } .si-plan { background: var(--s-plan-soft); color: var(--s-plan); }
+.si-lab { background: var(--s-lab-soft); color: var(--s-lab); } .si-tienda { background: var(--s-tienda-soft); color: var(--s-tienda); }
+.si-hotel { background: var(--s-hotel-soft); color: var(--s-hotel); } .si-agenda { background: var(--s-agenda-soft); color: var(--s-agenda); }
+.si-urg { background: var(--s-urg-soft); color: var(--s-urg); } .si-dom { background: var(--s-dom-soft); color: var(--s-dom); }
+.si-trat { background: var(--s-trat-soft); color: var(--s-trat); } .si-consejo { background: var(--s-consejo-soft); color: var(--s-consejo); }
+.si-viaje { background: var(--s-viaje-soft); color: var(--s-viaje); }
+.si-ok { background: var(--green-soft); color: var(--green); }
+

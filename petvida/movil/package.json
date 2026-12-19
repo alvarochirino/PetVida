@@ -1,0 +1,28 @@
+{
+  "name": "petvida-movil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PetVida · APK de la app del propietario: contenedor nativo (WebView) de la página publicada.",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "iconos": "node scripts/generar-iconos.mjs",
+    "tipos": "tsc --noEmit",
+    "apk": "eas build -p android --profile preview",
+    "aab": "eas build -p android --profile production"
+  },
+  "dependencies": {
+    "expo": "~54.0.38",
+    "expo-constants": "~18.0.14",
+    "expo-splash-screen": "~31.0.13",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-webview": "13.15.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "typescript": "~5.9.2"
+  }
+}

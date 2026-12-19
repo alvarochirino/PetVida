@@ -1,0 +1,11 @@
+{
+  "folders": [
+    { "name": "PetVida (raíz)", "path": "." },
+    { "name": "frontend · interfaz web y móvil", "path": "frontend" },
+    { "name": "backend · API", "path": "backend" },
+    { "name": "base-de-datos", "path": "base-de-datos" },
+    { "name": "deploy · instalación", "path": "deploy" },
+    { "name": "docs", "path": "docs" }
+  ],
+  "settings": { "files.exclude": { "**/node_modules": true } }
+}

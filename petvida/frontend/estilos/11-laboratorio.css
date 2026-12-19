@@ -1,0 +1,11 @@
+/* ---------- resultados de laboratorio */
+.resultado { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(70px, auto) minmax(90px, 1fr); gap: 4px 12px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line-2); font-size: 14px; }
+.resultado:last-child { border-bottom: 0; }
+.resultado .val { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; } .resultado .val.fuera { color: var(--bad); }
+.barra-ref { position: relative; height: 10px; border-radius: 999px; background: var(--panel-2); }
+.barra-ref .rango { position: absolute; top: 0; bottom: 0; left: 20%; right: 20%; background: var(--ok-soft); border-radius: 999px; }
+.barra-ref .marca { position: absolute; top: -3px; width: 16px; height: 16px; border-radius: 50%; background: var(--ok); transform: translateX(-8px); border: 3px solid var(--panel); }
+.barra-ref .marca.fuera { background: var(--bad); }
+.fila-param { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, .6fr) minmax(0, .6fr); gap: 6px; align-items: end; }
+@media (max-width: 640px) { .fila-param { grid-template-columns: 1fr 1fr; } }
+

@@ -1,0 +1,177 @@
+# Kuravet · despliegue con Docker Compose
+# Uso: cp deploy/docker/.env.example .env && editar .env && ./deploy/docker/certificado.sh ... && docker compose up -d --build
+# Sólo nginx publica puertos. Base de datos, Redis, MinIO, API y tareas viven en una red interna.
+
+name: kuravet
+
+x-app: &app
+  image: ocoro/kuravet-api:${KV_VERSION:-0.3.1}
+  build:
+    context: .
+    dockerfile: deploy/docker/Dockerfile
+    args:
+      KV_VERSION: ${KV_VERSION:-0.3.1}
+      NODE_IMAGE: ${KV_IMG_NODE:-node:22-bookworm-slim}
+  environment: &app-env
+    NODE_ENV: production
+    TZ: America/La_Paz
+    DATABASE_URL: postgres://kuravet_app:${KV_DB_APP_CLAVE:?defina KV_DB_APP_CLAVE}@db:5432/kuravet
+    REDIS_URL: redis://:${KV_REDIS_CLAVE:?defina KV_REDIS_CLAVE}@redis:6379
+    ALMACENAMIENTO: s3
+    S3_ENDPOINT: minio
+    S3_PUERTO: "9000"
+    S3_SSL: "false"
+    S3_ACCESS_KEY: ${KV_MINIO_USUARIO:?defina KV_MINIO_USUARIO}
+    S3_SECRET_KEY: ${KV_MINIO_CLAVE:?defina KV_MINIO_CLAVE}
+    S3_BUCKET: kuravet
+    PAGOS_WEBHOOK_SECRETO: ${KV_PAGOS_WEBHOOK_SECRETO:?defina KV_PAGOS_WEBHOOK_SECRETO}
+    KV_PIMIENTA: ${KV_PIMIENTA:?defina KV_PIMIENTA}
+    NOTIFICADOR: ${KV_NOTIFICADOR:-log}
+    KV_DEMO: ${KV_DEMO:-0}            # 1 sólo en servidores de demostración
+    NOTIFICADOR_URL: ${KV_NOTIFICADOR_URL:-}
+    NOTIFICADOR_TOKEN: ${KV_NOTIFICADOR_TOKEN:-}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  networks: [datos, salida]
+  restart: unless-stopped
+  logging: &logs
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  db:
+    image: ${KV_IMG_POSTGRES:-postgres:16-bookworm}
+    environment:
+      TZ: America/La_Paz
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${KV_DB_SUPER_CLAVE:?defina KV_DB_SUPER_CLAVE}
+      POSTGRES_DB: postgres
+      KV_DB_DUENO_CLAVE: ${KV_DB_DUENO_CLAVE:?defina KV_DB_DUENO_CLAVE}
+      KV_DB_APP_CLAVE: ${KV_DB_APP_CLAVE}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./deploy/docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kuravet"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    shm_size: 256m
+    networks: [datos]
+    restart: unless-stopped
+    logging: *logs
+
+  redis:
+    image: ${KV_IMG_REDIS:-redis:7-bookworm}
+    command: ["redis-server", "--requirepass", "${KV_REDIS_CLAVE}", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    volumes: [redis:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$KV_REDIS_CLAVE\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    environment:
+      KV_REDIS_CLAVE: ${KV_REDIS_CLAVE}
+    networks: [datos]
+    restart: unless-stopped
+    logging: *logs
+
+  minio:
+    image: ${KV_IMG_MINIO:-minio/minio:RELEASE.2025-04-22T22-12-26Z}
+    command: ["server", "/data", "--address", ":9000", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${KV_MINIO_USUARIO}
+      MINIO_ROOT_PASSWORD: ${KV_MINIO_CLAVE}
+    volumes: [archivos:/data]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    networks: [datos]
+    restart: unless-stopped
+    logging: *logs
+
+  # Aplica migraciones con el rol dueño y termina. api y worker esperan a que concluya bien.
+  migrar:
+    <<: *app
+    command: ["node", "scripts/migrar.js"]
+    environment:
+      <<: *app-env
+      DATABASE_URL_ADMIN: postgres://kuravet_owner:${KV_DB_DUENO_CLAVE}@db:5432/kuravet
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    <<: *app
+    networks: [datos, salida, frontal]
+    depends_on:
+      migrar: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      minio: { condition: service_healthy }
+
+  worker:
+    <<: *app
+    command: ["node", "src/worker.js"]
+    healthcheck: { disable: true }
+    depends_on:
+      migrar: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  nginx:
+    image: ${KV_IMG_NGINX:-nginx:1.27-bookworm}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/docker/nginx/kuravet.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/comun/nginx-comun.conf:/etc/nginx/kuravet-comun.conf:ro
+      - ./deploy/comun/kuravet-proxy.conf:/etc/nginx/kuravet-proxy.conf:ro
+      - ./deploy/comun/sitio:/usr/share/nginx/kuravet:ro
+      - ./certificados:/etc/nginx/certificados:ro
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [frontal, publica]
+    restart: unless-stopped
+    logging: *logs
+
+  # Respaldos programados: base (pg_dump) y archivos, con verificación semanal de restauración.
+  respaldos:
+    image: ${KV_IMG_POSTGRES:-postgres:16-bookworm}
+    entrypoint: ["/bin/bash", "/respaldos/programador.sh"]
+    environment:
+      TZ: America/La_Paz
+      PGHOST: db
+      PGUSER: kuravet_owner
+      PGPASSWORD: ${KV_DB_DUENO_CLAVE}
+      PGDATABASE: kuravet
+      KV_RESPALDO_HORA: ${KV_RESPALDO_HORA:-01:30}
+      KV_RESPALDO_DIAS: ${KV_RESPALDO_DIAS:-30}
+      KV_DIR_RESPALDOS: /respaldos/datos
+      KV_DIR_ARCHIVOS: /archivos
+    volumes:
+      - ./deploy/comun/respaldo.sh:/respaldos/respaldo.sh:ro
+      - ./deploy/docker/programador.sh:/respaldos/programador.sh:ro
+      - ${KV_DIR_RESPALDOS_HOST:-./respaldos}:/respaldos/datos
+      - archivos:/archivos:ro
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [datos]
+    restart: unless-stopped
+    logging: *logs
+
+volumes:
+  db:
+  redis:
+  archivos:
+
+networks:
+  datos:                # db, redis, minio con api, worker y respaldos; sin salida a internet
+    internal: true
+  frontal:              # sólo nginx ↔ api: nginx no alcanza la base de datos
+    internal: true
+  salida:               # api y worker: salida al proveedor de mensajería
+  publica:              # nginx: puertos 80 y 443

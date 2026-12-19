@@ -1,0 +1,30 @@
+{
+  "name": "petvida",
+  "version": "0.3.1",
+  "private": true,
+  "description": "PetVida (nombre técnico Kuravet) · plataforma SaaS multiveterinaria de OCORO Software S.R.L.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "instalar": "npm ci && npm --prefix backend ci",
+    "web:construir": "node frontend/construir.mjs",
+    "web:vigilar": "node frontend/construir.mjs --vigilar",
+    "demo": "node frontend/construir.mjs && node herramientas/servidor-dev.mjs",
+    "dev": "node frontend/construir.mjs && node herramientas/servidor-dev.mjs",
+    "api": "node --env-file-if-exists=backend/.env backend/src/server.js",
+    "api:tareas": "node --env-file-if-exists=backend/.env backend/src/worker.js",
+    "bd:migrar": "node --env-file-if-exists=backend/.env backend/scripts/migrar.js",
+    "bd:demo": "node --env-file-if-exists=backend/.env backend/scripts/demo.js",
+    "bd:documentar": "node --env-file-if-exists=backend/.env herramientas/documentar-bd.mjs",
+    "pruebas": "node herramientas/pruebas-api.mjs",
+    "pruebas:interfaz": "node frontend/construir.mjs && node frontend/pruebas/recorrido.mjs",
+    "empaquetar": "bash deploy/empaquetar.sh",
+    "movil:instalar": "npm --prefix movil ci",
+    "movil:apk": "npm --prefix movil run apk"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

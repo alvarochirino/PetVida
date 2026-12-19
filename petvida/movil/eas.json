@@ -1,0 +1,20 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "autoIncrement": true,
+      "android": { "buildType": "apk" },
+      "env": { "EXPO_PUBLIC_WEB_URL": "https://REEMPLAZAR-CON-EL-DOMINIO-DE-RAILWAY" }
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": { "buildType": "app-bundle" },
+      "env": { "EXPO_PUBLIC_WEB_URL": "https://REEMPLAZAR-CON-EL-DOMINIO-DE-PRODUCCION" }
+    }
+  },
+  "submit": { "production": {} }
+}

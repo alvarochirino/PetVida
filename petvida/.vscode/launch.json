@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "API (depurar)", "type": "node", "request": "launch", "program": "${workspaceFolder}/backend/src/server.js", "envFile": "${workspaceFolder}/backend/.env", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "Proceso de tareas (depurar)", "type": "node", "request": "launch", "program": "${workspaceFolder}/backend/src/worker.js", "envFile": "${workspaceFolder}/backend/.env", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "Pruebas de la API (depurar)", "type": "node", "request": "launch", "program": "${workspaceFolder}/herramientas/pruebas-api.mjs", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "Servidor de desarrollo de la interfaz", "type": "node", "request": "launch", "program": "${workspaceFolder}/herramientas/servidor-dev.mjs", "cwd": "${workspaceFolder}", "console": "integratedTerminal" }
+  ]
+}

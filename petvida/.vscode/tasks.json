@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "PetVida: instalar dependencias", "type": "shell", "command": "npm run instalar", "problemMatcher": [] },
+    { "label": "Base de datos de desarrollo: levantar (Docker)", "type": "shell", "command": "docker compose -f docker-compose.dev.yml up -d", "problemMatcher": [] },
+    { "label": "Base de datos: aplicar migraciones", "type": "shell", "command": "npm run bd:migrar", "problemMatcher": [] },
+    { "label": "Base de datos: cargar datos ficticios", "type": "shell", "command": "npm run bd:demo", "problemMatcher": [] },
+    { "label": "Base de datos: regenerar documentación", "type": "shell", "command": "npm run bd:documentar", "problemMatcher": [] },
+    { "label": "API: iniciar", "type": "shell", "command": "npm run api", "isBackground": true, "problemMatcher": [] },
+    { "label": "Interfaz: armar", "type": "shell", "command": "npm run web:construir", "group": { "kind": "build", "isDefault": true }, "problemMatcher": [] },
+    { "label": "Interfaz: armar al guardar", "type": "shell", "command": "npm run web:vigilar", "isBackground": true, "problemMatcher": [] },
+    { "label": "PetVida: abrir en el navegador (http://localhost:8080)", "type": "shell", "command": "npm run dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Pruebas: API (38)", "type": "shell", "command": "npm run pruebas", "group": "test", "problemMatcher": [] },
+    { "label": "Pruebas: recorrido de todas las pantallas", "type": "shell", "command": "npm run pruebas:interfaz -- --referencia", "group": "test", "problemMatcher": [] },
+    { "label": "Desplegar: generar paquete de instalación", "type": "shell", "command": "npm run empaquetar", "problemMatcher": [] }
+  ]
+}

@@ -1,0 +1,37 @@
+/* ---------- cuidado integral: urgencias */
+.sos { display: flex; align-items: center; gap: 12px; border: 0; border-radius: 24px; padding: 13px 16px; cursor: pointer; text-align: left; font: inherit; color: #FFFFFF;
+  background: linear-gradient(120deg, #F0506C 0%, #F27C8F 100%); box-shadow: 0 4px 0 #B32842, 0 10px 22px rgba(214, 51, 79, .25); }
+.sos .anillo { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .22); flex: none; animation: latido 1.6s ease-in-out infinite; }
+.sos .anillo svg { width: 26px; height: 26px; }
+.sos b { font-family: var(--f-display); font-size: 17px; font-weight: 600; display: block; } .sos span { font-size: 12.5px; font-weight: 700; opacity: .95; }
+.sos:active { transform: translateY(2px); box-shadow: 0 2px 0 #B32842; }
+.urg-tablero { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.urg-card { background: var(--panel); border: 2px solid var(--line); border-radius: 24px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--sombra); border-top: 8px solid var(--line-2); min-width: 0; }
+.urg-card.t-rojo { border-top-color: #E0465F; } .urg-card.t-naranja { border-top-color: #F2944A; } .urg-card.t-amarillo { border-top-color: #F2C230; } .urg-card.t-verde { border-top-color: #3FB98E; }
+.urg-card.nueva { animation: alerta-borde 1.4s ease-in-out infinite; }
+@keyframes alerta-borde { 0%, 100% { box-shadow: var(--sombra); } 50% { box-shadow: 0 0 0 4px var(--s-urg-soft), var(--sombra); } }
+.urg-card .sintomas { background: var(--s-urg-soft); color: var(--ink); border-radius: 16px; padding: 9px 12px; font-size: 14px; font-weight: 600; }
+.urg-card .tiempo { font-family: var(--f-display); font-size: 20px; font-weight: 600; color: var(--s-urg); font-variant-numeric: tabular-nums; }
+.triaje { display: flex; gap: 6px; flex-wrap: wrap; }
+.triaje button { border: 2px solid transparent; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--panel-2); color: var(--muted); }
+.triaje button[data-k="rojo"].on, .triaje button[data-k="rojo"]:hover { background: #FFE0E6; color: #B8293F; border-color: #E0465F; }
+.triaje button[data-k="naranja"].on, .triaje button[data-k="naranja"]:hover { background: #FFEBDA; color: #99520A; border-color: #F2944A; }
+.triaje button[data-k="amarillo"].on, .triaje button[data-k="amarillo"]:hover { background: #FFF5CC; color: #7A5A00; border-color: #F2C230; }
+.triaje button[data-k="verde"].on, .triaje button[data-k="verde"]:hover { background: #E1F5EA; color: #2A7A53; border-color: #3FB98E; }
+.seguimiento { display: flex; flex-direction: column; gap: 0; }
+.seguimiento .p { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; position: relative; padding-bottom: 14px; }
+.seguimiento .p::before { content: ''; position: absolute; left: 16px; top: 30px; bottom: 0; width: 3px; background: var(--line-2); border-radius: 2px; }
+.seguimiento .p:last-child::before { display: none; }
+.seguimiento .p .c { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--panel-2); color: var(--muted); z-index: 1; }
+.seguimiento .p .c svg { width: 17px; height: 17px; }
+.seguimiento .p.hecho .c { background: var(--green); color: var(--green-ink); } .seguimiento .p.hecho::before { background: var(--green); }
+.seguimiento .p.actual .c { background: var(--s-urg); color: #FFFFFF; animation: latido 1.4s ease-in-out infinite; }
+.seguimiento .p b { display: block; font-size: 14px; } .seguimiento .p span { font-size: 12.5px; color: var(--muted); }
+.sintomas-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sintomas-chips button { border: 2px solid var(--line-2); background: var(--panel); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
+.sintomas-chips button.on { background: var(--s-urg-soft); border-color: var(--s-urg); color: var(--s-urg); }
+.primeros-aux { background: var(--warn-soft); color: var(--ink); border-radius: 20px; padding: 12px 14px; font-size: 13.5px; display: flex; flex-direction: column; gap: 5px; }
+.primeros-aux b { color: var(--warn); }
+.clinica-op { display: flex; gap: 10px; align-items: center; border: 2px solid var(--line-2); background: var(--panel); border-radius: 20px; padding: 10px 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.clinica-op.on { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.clinica-op .grow b { display: block; }

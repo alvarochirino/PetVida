@@ -1,0 +1,41 @@
+[Unit]
+Description=Kuravet tareas programadas (recordatorios, vencimiento de cobros)
+After=network-online.target postgresql.service redis-server.service kuravet-api.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=kuravet
+Group=kuravet
+EnvironmentFile=/etc/kuravet/kuravet.env
+WorkingDirectory=/opt/kuravet/current/api
+ExecStart=@NODE@ src/worker.js
+Restart=always
+RestartSec=5
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

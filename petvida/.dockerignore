@@ -1,0 +1,11 @@
+**/node_modules
+dist
+frontend/dist
+frontend/pruebas/capturas
+backend/.env
+backend/storage
+deploy/comun/sitio
+.vscode
+*.log
+.git
+movil

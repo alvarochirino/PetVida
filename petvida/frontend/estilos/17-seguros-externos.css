@@ -1,0 +1,13 @@
+/* ---------- seguros externos */
+.poliza-card { border-radius: 24px; padding: 16px 18px; color: #3B2440; background: linear-gradient(135deg, #CFE6FF 0%, #E9DBFF 55%, #FFD9E8 100%); display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; border: 2px solid #FFFFFF; box-shadow: var(--sombra); }
+.poliza-card::after { content: ''; position: absolute; right: -18px; bottom: -22px; width: 110px; height: 110px; background: rgba(255, 255, 255, .45); border-radius: 50%; }
+.poliza-card .numero { font-family: var(--mono); font-size: 16px; letter-spacing: 1px; font-weight: 700; }
+.poliza-card .small, .poliza-card .muted { color: #5E4A66; }
+.poliza-card.baja { filter: grayscale(.8); opacity: .75; }
+.deptos { display: flex; flex-wrap: wrap; gap: 4px; }
+.deptos .chip { background: rgba(255, 255, 255, .7); color: #3B2440; }
+.cubre { display: flex; gap: 8px; align-items: center; border-radius: 16px; padding: 8px 12px; font-size: 13.5px; font-weight: 800; }
+.cubre.si { background: var(--ok-soft); color: var(--ok); } .cubre.no { background: var(--bad-soft); color: var(--bad); }
+.check-deptos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 420px) { .check-deptos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.check-deptos label { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 700; background: var(--panel-2); border-radius: 999px; padding: 5px 10px; cursor: pointer; }

@@ -1,0 +1,12 @@
+{
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.formatOnSave": false,
+  "files.exclude": { "**/node_modules": true },
+  "search.exclude": { "**/node_modules": true, "frontend/dist": true, "deploy/comun/sitio": true, "frontend/pruebas/capturas": true, "dist": true },
+  "files.readonlyInclude": { "frontend/dist/**": true, "deploy/comun/sitio/index.html": true, "base-de-datos/modelo-de-datos.md": true, "docs/interfaces-catalogo.md": true },
+  "javascript.validate.enable": false,
+  "markdown.preview.breaks": false
+}

@@ -1,0 +1,28 @@
+/* ---------- entrada */
+.entrada { min-height: calc(100vh - 36px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); }
+.entrada .lado { background: radial-gradient(90% 70% at 0% 0%, #FFD9E7 0%, transparent 60%), radial-gradient(80% 70% at 100% 100%, #D9F3E8 0%, transparent 60%), linear-gradient(160deg, #FFE9F1 0%, #F1E8FF 55%, #E6F4FF 100%);
+  color: #4A2E45; padding-block: 36px; padding-left: max(16px, min(56px, 5vw), env(safe-area-inset-left, 0px)); padding-right: max(16px, min(56px, 5vw)); display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden; }
+.entrada .lado::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23FFFFFF' fill-opacity='.55'%3E%3Cg transform='translate(30 34) rotate(-18)'%3E%3Cellipse cx='0' cy='0' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='-4' rx='4' ry='5'/%3E%3Cellipse cx='18' cy='0' rx='4' ry='5'/%3E%3Cpath d='M9 4c-6 0-10 5-10 9 0 3 3 4 5 3s3-1 5-1 3 0 5 1 5 0 5-3c0-4-4-9-10-9z'/%3E%3C/g%3E%3Cg transform='translate(150 120) rotate(14)'%3E%3Cellipse cx='0' cy='0' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='-4' rx='4' ry='5'/%3E%3Cellipse cx='18' cy='0' rx='4' ry='5'/%3E%3Cpath d='M9 4c-6 0-10 5-10 9 0 3 3 4 5 3s3-1 5-1 3 0 5 1 5 0 5-3c0-4-4-9-10-9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat; pointer-events: none; }
+.entrada .lado > * { position: relative; }
+.entrada .lado h1 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; max-width: 18ch; color: #4A2E45; }
+.entrada .lado h1 em { font-style: normal; color: #C9306F; }
+.entrada .lado p { color: #6B4D66; max-width: 54ch; font-weight: 600; }
+.entrada .lado .sobre-oscuro .logo .pal span, .entrada .lado .logo .pal span { color: #4A2E45; } .entrada .lado .logo .pal b { color: #C9306F; } .entrada .lado .logo .lema { color: #7E5E78; }
+.entrada .ilustra { width: min(440px, 100%); align-self: center; }
+.entrada .ilustra svg { width: 100%; height: auto; display: block; animation: flota 6s ease-in-out infinite; }
+.entrada .forma { padding-block: 36px; padding-left: max(16px, min(40px, 4vw)); padding-right: max(16px, min(40px, 4vw), env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; background: color-mix(in srgb, var(--bg) 85%, transparent); }
+@media (max-width: 900px) { .entrada { grid-template-columns: minmax(0, 1fr); } .entrada .lado { padding-block: 24px; gap: 14px; } .entrada .lado .cinco, .entrada .ilustra { display: none; } }
+.cinco { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.cinco div { border-radius: 20px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: #4A2E45; line-height: 1.3; background: rgba(255, 255, 255, .72); border: 2px solid rgba(255, 255, 255, .9); box-shadow: 0 4px 14px rgba(201, 48, 111, .08); }
+.cinco div b { font-family: var(--f-display); font-size: 15px; font-weight: 600; }
+.cinco svg { width: 26px; height: 26px; padding: 4px; border-radius: 10px; }
+.k-tele svg { background: #FFE3EC; color: #E0507A; } .k-plan svg { background: #E2F0FF; color: #3F84D6; } .k-lab svg { background: #DDF6EC; color: #1F9A73; }
+.k-tienda svg { background: #FFEBDA; color: #D9701F; } .k-hotel svg { background: #F1E8FF; color: #8452D8; } .k-urg svg { background: #FFE0E6; color: #D6334F; }
+.k-dom svg { background: #FFF1D3; color: #C07A0A; } .k-trat svg { background: #D9F5F3; color: #148F8F; }
+.ventajas { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #5E4258; font-weight: 700; }
+.ventajas span { display: flex; gap: 8px; align-items: center; } .ventajas svg { color: #C9306F; width: 18px; height: 18px; }
+.cuentas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.cuenta { text-align: left; border: 2px solid var(--line); background: var(--panel); border-radius: 18px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; color: var(--ink); transition: transform .12s ease; }
+.cuenta:hover { border-color: var(--green); transform: translateY(-2px); }
+.cuenta b { font-size: 14px; } .cuenta span { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+

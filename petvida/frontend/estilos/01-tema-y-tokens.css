@@ -1,0 +1,64 @@
+/* PetVida · tema «kawaii»: tonos pastel (rosa chicle, lavanda, menta, durazno, manteca), formas muy redondeadas,
+   huellitas y corazones como detalle, ilustraciones propias de perritos, gatitos y conejitos, tipografía redonda.
+   Las clases son las mismas del sistema anterior: sólo cambia el ambiente gráfico. */
+:root {
+  --bg: #FFF6F9; --panel: #FFFFFF; --panel-2: #FFF0F5; --ink: #4A2E45; --muted: #7E5E78; --line: #F6DCE7; --line-2: #EEC6D7;
+  --navy: #FFE6F0; --navy-2: #FFFFFF; --navy-ink: #4A2E45; --navy-muted: #7E5E78;
+  --blue: #7A3FB8; --blue-soft: #F2E9FF; --green: #C9306F; --green-hover: #B3266A; --green-ink: #FFFFFF; --green-soft: #FFE3EE;
+  --s-tele: #E0507A; --s-tele-soft: #FFE3EC; --s-plan: #3F84D6; --s-plan-soft: #E2F0FF; --s-lab: #1F9A73; --s-lab-soft: #DDF6EC;
+  --s-tienda: #D9701F; --s-tienda-soft: #FFEBDA; --s-hotel: #8452D8; --s-hotel-soft: #F1E8FF; --s-agenda: #1A93C2; --s-agenda-soft: #DDF3FC;
+  --s-urg: #D6334F; --s-urg-soft: #FFE0E6; --s-dom: #C07A0A; --s-dom-soft: #FFF1D3; --s-trat: #148F8F; --s-trat-soft: #D9F5F3;
+  --s-consejo: #A87A00; --s-consejo-soft: #FFF5CC; --s-viaje: #3474C4; --s-viaje-soft: #E0EEFF;
+  --ok: #2A7A53; --ok-soft: #E1F5EA; --warn: #99520A; --warn-soft: #FFF0DC; --bad: #B8293F; --bad-soft: #FFE3E8; --info: #4C55B8; --info-soft: #E8EAFF;
+  --demo: #7A3FB8; --demo-soft: #F2E9FF; --qr-fondo: #FFFFFF; --logo-texto: #4A2E45; --rubor: #FF9EBB; --acento-texto: #B3266A; --marco: #FFD3E2; --marco-2: #F5B7CD;
+  --sombra: 0 2px 0 rgba(201, 48, 111, .05), 0 10px 26px rgba(201, 48, 111, .09);
+  --sombra-boton: 0 3px 0 #9E1F55;
+  --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23F9C9DA' fill-opacity='.45'%3E%3Cg transform='translate(30 34) rotate(-18)'%3E%3Cellipse cx='0' cy='0' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='-4' rx='4' ry='5'/%3E%3Cellipse cx='18' cy='0' rx='4' ry='5'/%3E%3Cpath d='M9 4c-6 0-10 5-10 9 0 3 3 4 5 3s3-1 5-1 3 0 5 1 5 0 5-3c0-4-4-9-10-9z'/%3E%3C/g%3E%3Cg transform='translate(150 120) rotate(14)'%3E%3Cellipse cx='0' cy='0' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='-4' rx='4' ry='5'/%3E%3Cellipse cx='18' cy='0' rx='4' ry='5'/%3E%3Cpath d='M9 4c-6 0-10 5-10 9 0 3 3 4 5 3s3-1 5-1 3 0 5 1 5 0 5-3c0-4-4-9-10-9z'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M118 40c-3-4-10-2-9 3 0 4 9 9 9 9s9-5 9-9c1-5-6-7-9-3z' fill='%23E9D5FF' fill-opacity='.6'/%3E%3Cpath d='M50 160c-3-4-10-2-9 3 0 4 9 9 9 9s9-5 9-9c1-5-6-7-9-3z' fill='%23CDEFE2' fill-opacity='.7'/%3E%3Cpath d='M190 190l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='%23FFE08A' fill-opacity='.7'/%3E%3Cpath d='M85 105l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%23FFD3B5' fill-opacity='.8'/%3E%3C/svg%3E");
+  --f-display: 'Fredoka', 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
+  --f: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --r: 22px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1D1424; --panel: #2A1D33; --panel-2: #33243E; --ink: #FBEAF3; --muted: #C6A9C0; --line: #3F2D4A; --line-2: #57405F;
+  --navy: #251A2E; --navy-2: #3A2843; --navy-ink: #FBEAF3; --navy-muted: #C6A9C0;
+  --blue: #C9A6FF; --blue-soft: #35264A; --green: #FF8DB8; --green-hover: #FFA8C9; --green-ink: #2A0E1D; --green-soft: #4A2238;
+  --s-tele: #FF94B0; --s-tele-soft: #48223A; --s-plan: #8EC1FF; --s-plan-soft: #1F2C48; --s-lab: #7FE0BE; --s-lab-soft: #17352E;
+  --s-tienda: #FFB57A; --s-tienda-soft: #43281A; --s-hotel: #C9A6FF; --s-hotel-soft: #33244A; --s-agenda: #7FD2F5; --s-agenda-soft: #173246;
+  --s-urg: #FF8A9C; --s-urg-soft: #4A1E2A; --s-dom: #FFCF6E; --s-dom-soft: #40301A; --s-trat: #7FE3E0; --s-trat-soft: #173836;
+  --s-consejo: #FFE37A; --s-consejo-soft: #3D3519; --s-viaje: #8EC1FF; --s-viaje-soft: #1F2C48;
+  --ok: #8FE3B5; --ok-soft: #173726; --warn: #FFC67A; --warn-soft: #3F2C17; --bad: #FF9AA9; --bad-soft: #4A1E27; --info: #B4BBFF; --info-soft: #262A4E;
+  --demo: #C9A6FF; --demo-soft: #33244A; --logo-texto: #FBEAF3; --rubor: #FF7FA5; --acento-texto: #FF8DB8; --marco: #3A2843; --marco-2: #57405F;
+  --sombra: 0 2px 0 rgba(0, 0, 0, .25), 0 10px 26px rgba(0, 0, 0, .35); --sombra-boton: 0 3px 0 #B8577F;
+  --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23FF8DB8' fill-opacity='.07'%3E%3Cg transform='translate(30 34) rotate(-18)'%3E%3Cellipse cx='0' cy='0' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='-4' rx='4' ry='5'/%3E%3Cellipse cx='18' cy='0' rx='4' ry='5'/%3E%3Cpath d='M9 4c-6 0-10 5-10 9 0 3 3 4 5 3s3-1 5-1 3 0 5 1 5 0 5-3c0-4-4-9-10-9z'/%3E%3C/g%3E%3Cg transform='translate(150 120) rotate(14)'%3E%3Cellipse cx='0' cy='0' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='-4' rx='4' ry='5'/%3E%3Cellipse cx='18' cy='0' rx='4' ry='5'/%3E%3Cpath d='M9 4c-6 0-10 5-10 9 0 3 3 4 5 3s3-1 5-1 3 0 5 1 5 0 5-3c0-4-4-9-10-9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1D1424; --panel: #2A1D33; --panel-2: #33243E; --ink: #FBEAF3; --muted: #C6A9C0; --line: #3F2D4A; --line-2: #57405F;
+  --navy: #251A2E; --navy-2: #3A2843; --navy-ink: #FBEAF3; --navy-muted: #C6A9C0;
+  --blue: #C9A6FF; --blue-soft: #35264A; --green: #FF8DB8; --green-hover: #FFA8C9; --green-ink: #2A0E1D; --green-soft: #4A2238;
+  --s-tele: #FF94B0; --s-tele-soft: #48223A; --s-plan: #8EC1FF; --s-plan-soft: #1F2C48; --s-lab: #7FE0BE; --s-lab-soft: #17352E;
+  --s-tienda: #FFB57A; --s-tienda-soft: #43281A; --s-hotel: #C9A6FF; --s-hotel-soft: #33244A; --s-agenda: #7FD2F5; --s-agenda-soft: #173246;
+  --s-urg: #FF8A9C; --s-urg-soft: #4A1E2A; --s-dom: #FFCF6E; --s-dom-soft: #40301A; --s-trat: #7FE3E0; --s-trat-soft: #173836;
+  --s-consejo: #FFE37A; --s-consejo-soft: #3D3519; --s-viaje: #8EC1FF; --s-viaje-soft: #1F2C48;
+  --ok: #8FE3B5; --ok-soft: #173726; --warn: #FFC67A; --warn-soft: #3F2C17; --bad: #FF9AA9; --bad-soft: #4A1E27; --info: #B4BBFF; --info-soft: #262A4E;
+  --demo: #C9A6FF; --demo-soft: #33244A; --logo-texto: #FBEAF3; --rubor: #FF7FA5; --acento-texto: #FF8DB8; --marco: #3A2843; --marco-2: #57405F;
+  --sombra: 0 2px 0 rgba(0, 0, 0, .25), 0 10px 26px rgba(0, 0, 0, .35); --sombra-boton: 0 3px 0 #B8577F;
+  --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23FF8DB8' fill-opacity='.07'%3E%3Cg transform='translate(30 34) rotate(-18)'%3E%3Cellipse cx='0' cy='0' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='-4' rx='4' ry='5'/%3E%3Cellipse cx='18' cy='0' rx='4' ry='5'/%3E%3Cpath d='M9 4c-6 0-10 5-10 9 0 3 3 4 5 3s3-1 5-1 3 0 5 1 5 0 5-3c0-4-4-9-10-9z'/%3E%3C/g%3E%3Cg transform='translate(150 120) rotate(14)'%3E%3Cellipse cx='0' cy='0' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='-4' rx='4' ry='5'/%3E%3Cellipse cx='18' cy='0' rx='4' ry='5'/%3E%3Cpath d='M9 4c-6 0-10 5-10 9 0 3 3 4 5 3s3-1 5-1 3 0 5 1 5 0 5-3c0-4-4-9-10-9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg) var(--patron) repeat; background-size: 220px 220px; color: var(--ink); font: 15px/1.5 var(--f); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-family: var(--f-display); text-wrap: balance; line-height: 1.2; letter-spacing: 0; font-weight: 600; }
+h1 { font-size: 27px; } h2 { font-size: 20px; } h3 { font-size: 16.5px; }
+p { margin: 0; } a { color: var(--blue); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+svg.i { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.num, .tabla td.monto { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); font-size: .88em; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.grow { flex: 1 1 auto; min-width: 0; }

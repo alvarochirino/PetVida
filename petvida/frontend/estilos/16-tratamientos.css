@@ -1,0 +1,10 @@
+/* ---------- tratamientos */
+.progreso { height: 12px; border-radius: 999px; background: var(--panel-2); overflow: hidden; display: flex; }
+.progreso span { background: linear-gradient(90deg, #8BE0C0, #3FB98E); border-radius: 999px; }
+.progreso span.omit { background: #FFC48E; border-radius: 0; }
+.dosis { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line-2); font-size: 14px; }
+.dosis:last-child { border-bottom: 0; }
+.dosis .cuando { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 13px; min-width: 88px; }
+.dosis.hecha { opacity: .7; } .dosis.vencida .cuando { color: var(--bad); }
+.med-fila { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .9fr) minmax(0, .9fr) minmax(0, .8fr) minmax(0, .6fr) minmax(0, .9fr) minmax(0, 1.2fr); gap: 6px; align-items: end; padding: 10px; border: 2px dashed var(--line); border-radius: 18px; }
+@media (max-width: 760px) { .med-fila { grid-template-columns: 1fr 1fr; } }
